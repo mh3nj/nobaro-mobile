@@ -24,11 +24,14 @@ nobaro-mobile/
 └── pubspec.yaml            # Flutter dependencies
 ```
 
-The mobile app is a standard Flutter project targeting Android (and more), built with the same data model and JSON storage format so notes stay portable between desktop and mobile.
+The mobile app is a Flutter project targeting Android. It uses the same data
+model and JSON storage format as the desktop app so notes remain portable
+between devices.
 
 ### Why Flutter
 
-One codebase, native feel on every platform. Touch-first, swipe gestures, adaptive layouts. For a solo project that wants to ship on phones, that matters more than anything else.
+Flutter provides a shared codebase for the mobile interface, including
+touch-first controls and adaptive layouts.
 
 ---
 
@@ -36,7 +39,7 @@ One codebase, native feel on every platform. Touch-first, swipe gestures, adapti
 
 The desktop companion lives in its **own repository**:
 
-👉 **[github.com/mh3nj/nobaro](https://github.com/mh3nj/nobaro)**
+[github.com/mh3nj/nobaro](https://github.com/mh3nj/nobaro)
 
 It is a Tauri v2 application (React/TypeScript frontend + Rust backend), sharing the same data model and JSON storage format so notes stay portable between desktop and mobile.
 
