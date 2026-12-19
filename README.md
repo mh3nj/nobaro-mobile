@@ -23,20 +23,23 @@ device, and the core writing features do not require an account or cloud
 service.
 
 The project began as LifeNote, an early PureBasic journaling app. NOBARO's
-first desktop version was written in Python. Version 2.0.0 brings a new
-Flutter mobile app alongside the Rust and Tauri desktop app.
+first desktop version was written in Python, followed by the Rust and Tauri
+desktop app in v2.0.0. NOBARO Mobile was already a Flutter app in v1.0.0;
+mobile v2.0.0 is its next major release, not its first Flutter version.
 
 ## Features
 
-- Write and edit notes with mood tracking.
+- Write plain-text notes and add mood tags.
 - Track writing streaks, experience points, levels, and achievements.
-- Write sealed letters for a future date.
-- Search notes and review calendars, mood graphs, and writing statistics.
-- Save and reuse templates.
-- Choose from five themes, including QBasic Classic, Green Phosphor, Amber
-  Phosphor, Midnight, and Paper.
-- Use the interface in English or Farsi, including right-to-left text support.
-- Create timestamped backups and export notes.
+- Write sealed letters for a future date and review past entries in the timeline.
+- Search notes and tags; review calendars, mood graphs, and writing statistics.
+- Save and reuse templates, and browse or insert ASCII art.
+- Choose from eight themes: Warm Paper, Midnight Ink, Sakura Morning, Coffee
+  Notebook, Winter Ink, Ocean Terminal, Library, and Classic DOS.
+- Use screensaver mode and text-to-speech.
+- Create local backups and export notes as plain text.
+- Use updated splash and onboarding branding, adaptive Android launcher icons,
+  and project and support links in Settings.
 
 ## Quick start
 
@@ -53,11 +56,7 @@ flutter run
 
 NOBARO stores notes as JSON files on the device. Core features work offline and
 do not require an account or cloud service. Backups and exports are managed
-locally.
-
-The export format supports password-protected XOR encryption. XOR is not
-strong cryptography and should not be used to protect sensitive information
-from a determined attacker.
+locally. The mobile app does not automatically synchronize with the desktop app.
 
 ## Building
 
@@ -72,8 +71,8 @@ The APK is written to
 ## Desktop app
 
 The Rust and Tauri desktop app is maintained in a separate repository:
-[github.com/mh3nj/nobaro](https://github.com/mh3nj/nobaro). The apps use a
-shared data model and JSON storage format.
+[github.com/mh3nj/nobaro](https://github.com/mh3nj/nobaro). The projects are
+maintained separately and do not synchronize data automatically.
 
 ## Project history
 

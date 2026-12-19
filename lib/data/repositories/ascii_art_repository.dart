@@ -3,9 +3,8 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import '../../core/models/custom_art.dart';
 
-/// Persists the user's own ASCII arts to a single JSON file next to the
-/// templates file — the same flat-file pattern the desktop app uses for
-/// user-created content. Saved arts survive restarts forever.
+/// Persists the user's own ASCII art in a JSON file in the app documents
+/// directory.
 class AsciiArtRepository {
   Future<File> get _file async {
     final dir = await getApplicationDocumentsDirectory();

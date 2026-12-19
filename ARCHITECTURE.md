@@ -1,91 +1,42 @@
 # Architecture
 
-NOBARO is two separate applications that share a concept and a data format, not a monolith.
+NOBARO Mobile is a Flutter application for Android. It is developed
+independently from the Rust and Tauri desktop application in the
+[NOBARO Desktop repository](https://github.com/mh3nj/nobaro).
 
-I made this choice deliberately. A note-taking app used on a phone has different constraints than one used on a desktop. Rather than compromise both, I built each from scratch for its environment.
+## Project structure
 
----
-
-## Mobile (Flutter)
-
-```
-nobaro-mobile/
-├── lib/
-│   ├── main.dart           # Entry point
-│   ├── core/               # Constants, models, pure logic
-│   ├── features/           # Screens and feature modules
-│   │   ├── splash/         # Splash screen
-│   │   ├── onboarding/     # Onboarding
-│   │   ├── settings/       # Settings screen
-│   │   └── ...
-│   └── ...
-├── android/                # Android build config
-├── assets/                 # Logo, images, fonts
-└── pubspec.yaml            # Flutter dependencies
+```text
+lib/
+├── core/          # Constants, models, and shared logic
+├── data/          # Local repositories and session state
+├── design/        # Themes and reusable visual components
+├── features/      # Screens and feature-specific UI
+└── router/        # Application routes
+android/           # Android build configuration
+assets/            # Logo and fonts
 ```
 
-The mobile app is a Flutter project targeting Android. It uses the same data
-model and JSON storage format as the desktop app so notes remain portable
-between devices.
+## Local storage
 
-### Why Flutter
+The app uses local file-backed repositories rather than a database server.
+Notes are stored as individual JSON files under
+`<app documents directory>/Nobaro/Database`. Player settings and achievement
+records are also stored as local JSON. Templates and custom ASCII art use
+separate JSON files in the app documents directory. The app also maintains
+local directories for media, backups, and exports.
 
-Flutter provides a shared codebase for the mobile interface, including
-touch-first controls and adaptive layouts.
+Backups and plain-text exports are created on the device. Core journaling
+features do not require an account or cloud service.
 
----
+## Desktop compatibility
 
-## Desktop (Rust + Tauri v2)
+The desktop app and mobile app have different local storage layouts and note
+schemas. Desktop data is stored in WebView `localStorage`; mobile notes are
+stored as individual files. Desktop HotSync packages are not mobile backups,
+and the mobile app does not import them or synchronize with the desktop app.
 
-The desktop companion lives in its **own repository**:
+## Desktop encrypted exports
 
-[github.com/mh3nj/nobaro](https://github.com/mh3nj/nobaro)
-
-It is a Tauri v2 application (React/TypeScript frontend + Rust backend), sharing the same data model and JSON storage format so notes stay portable between desktop and mobile.
-
----
-
-## Data Format
-
-Both apps store data as plain JSON files in a `data/` directory:
-
-| File | Contents |
-|------|----------|
-| `notes/*.json` | Individual notes with content, mood, timestamps, media refs |
-| `player.json` | Player state: XP, level, streak, settings, last open |
-| `achievements.json` | Unlocked achievements and progress |
-| `letters.json` | Sealed/future-dated letters |
-| `backup/` | Timestamped snapshot of the above |
-
-### Why JSON, not SQLite
-
-- Human-readable. You can open a note file in any text editor.
-- Git-friendly. Diff and version your notes.
-- No schema migrations. Add a field and old files still work.
-- The data volume is small. A lifetime of notes fits in a few megabytes.
-
-The tradeoff is that querying requires loading files into memory. For a personal note app, that's fine.
-
----
-
-## Encryption
-
-Export uses a simple XOR cipher with a user-provided passphrase. The `.lne` format is:
-
-```
-NOBARO_ENCRYPTED_V1
-<base64-encoded XOR-ciphered JSON>
-```
-
-This is not military-grade. It's enough to keep casual eyes out. If you need real encryption, use a tool like GnuPG on the exported file.
-
----
-
-## Why Two Apps?
-
-One codebase serving desktop and mobile usually means compromises. I'd rather have:
-
-- A desktop app that feels like a desktop app (keyboard-driven, resizable windows, system tray)
-- A mobile app that feels like a mobile app (touch-first, swipe gestures, adaptive layouts)
-
-Sharing the data format means notes are portable. That's the only coupling I need.
+Password-protected `.lne` exports are a desktop feature. The mobile app does
+not create or import this format.

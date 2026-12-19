@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import '../../core/constants.dart';
 import '../../design/theme_provider.dart';
 import '../../design/nobaro_theme.dart';
 import '../../core/utils/sound_manager.dart';
@@ -43,13 +44,16 @@ class _SplashScreenState extends State<SplashScreen>
     setState(() => _status = 'Nobaro');
     await Future.delayed(const Duration(milliseconds: 500));
 
-    setState(() => _status = 'Nobaro\n\nVersion 1');
+    setState(() => _status = 'Nobaro\n\nVersion ${AppConstants.appVersion}');
     await Future.delayed(const Duration(milliseconds: 500));
 
-    setState(() => _status = 'Nobaro\n\nVersion 1\n\n_');
+    setState(() => _status = 'Nobaro\n\nVersion ${AppConstants.appVersion}\n\n_');
     await Future.delayed(const Duration(seconds: 1));
 
-    setState(() => _status = 'Nobaro\n\nVersion 1\n\n_\n\nLoading memories...');
+    setState(
+      () => _status =
+          'Nobaro\n\nVersion ${AppConstants.appVersion}\n\n_\n\nLoading memories...',
+    );
 
     SoundManager.playStartup();
 
