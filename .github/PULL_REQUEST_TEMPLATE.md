@@ -1,31 +1,29 @@
 ## Summary
 
-<!-- What does this PR do, and why? Keep it short and focused. -->
+Describe the change and its purpose.
 
-Closes #<!-- issue number -->
+Closes #
 
 ## Type of change
 
-- [ ] 🐛 Bug fix
-- [ ] ✨ New feature
-- [ ] ♻️ Refactor / code cleanup
-- [ ] 📝 Documentation
-- [ ] 🎨 UI / styling
-- [ ] 🔧 Build / packaging
-- [ ] Other (please describe)
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Refactor or code cleanup
+- [ ] Documentation
+- [ ] UI or styling
+- [ ] Build or packaging
+- [ ] Other
 
 ## Checklist
 
-- [ ] I ran `flutter analyze` successfully
-- [ ] I ran `flutter test` successfully
-- [ ] I smoke-tested the app (`flutter run`) and exercised the changed code path
-- [ ] I added a `CHANGELOG.md` entry under "Unreleased" (if user-facing)
-- [ ] I updated the README (if usage or features changed)
+- [ ] I ran `flutter analyze`.
+- [ ] I ran `flutter test`.
+- [ ] I tested the affected flow on a device or emulator.
+- [ ] I updated the changelog if the change is user-facing.
+- [ ] I updated the README if setup or user-facing behavior changed.
 
-## Screenshots / recordings
+## Screenshots or recordings
 
-<!-- If the change affects the UI, add before/after screenshots. -->
+Add these when the change affects the UI.
 
 ## Additional context
-
-<!-- Anything reviewers should know? -->

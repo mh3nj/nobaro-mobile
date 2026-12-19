@@ -1,36 +1,31 @@
 # Changelog
 
-All notable changes to NOBARO (Mobile) are documented here.
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+This file records notable changes to NOBARO Mobile. Entries follow
+[Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.1.0] - 2026-12-19
-
-### Added
-- **About / info section** in Settings — developer/studio credits, latest-version link, issue-report link
-- Professional repository documentation (README, CONTRIBUTING, ARCHITECTURE, CHANGELOG, ROADMAP, SECURITY, SUPPORT, CODE_OF_CONDUCT, LICENSE) and GitHub issue/PR templates
-- New logo assets: `Asset 19.svg` for the app icon, `Asset 22.svg` for in-app logo (reacts to theme color)
-- Adaptive launcher icons with monochrome variant; background `#2563eb`
-
-### Changed
-- In-app logo now reacts to the current theme color via `flutter_svg`
-- Version bump to 2.1.0
-
-### Fixed
-- (none)
-
-## [2.0.0] - 2026-12-17
+## [2.0.0] - 2026-12-19
 
 ### Added
-- **Flutter mobile port** of NOBARO with splash and onboarding screens
-- Android launcher icons generated from the new logo
-- `flutter_svg` integration for theme-reactive in-app logo
+
+- Theme-aware SVG branding on splash and onboarding screens.
+- Refreshed Android launcher icons, including adaptive and monochrome variants.
+- Project links, support contact, and desktop/mobile references in Settings.
 
 ### Changed
-- Migrated mobile UI to use the new SVG logo assets
 
----
+- Mobile v2.0.0 continues the existing Flutter app from v1.0.0; it is not the
+  first Flutter release.
+- Updated mobile release metadata and Android project configuration for v2.0.0.
+- Aligned the splash screen and plain-text export header with the v2.0.0 app
+  version.
 
-## Desktop companion
+## Earlier history
 
-See the desktop repository's [CHANGELOG](https://github.com/mh3nj/nobaro/blob/main/CHANGELOG.md) for the Rust/Tauri history.
+The previous Flutter mobile version is preserved on the
+[`v1-flutter-backup` branch](https://github.com/mh3nj/nobaro-mobile/tree/v1-flutter-backup).
+The original LifeNote project was written in PureBasic and is available at
+[github.com/mh3nj/LifeNote](https://github.com/mh3nj/LifeNote).
+
+The desktop app has its own
+[changelog](https://github.com/mh3nj/nobaro/blob/main/CHANGELOG.md).

@@ -1,32 +1,22 @@
 # Roadmap
 
-> **Disclaimer:** This is a solo project. All timelines are aspirational, not promises. Life happens, motivation ebbs and flows. If something slips, it's because I'm one person.
+The roadmap lists possible areas of work. Priorities and timing may change.
 
-## Short-term (next few months)
+## Near term
 
-- [ ] Feature parity with the desktop version
-- [ ] Note sync between desktop and mobile (local network or USB)
-- [ ] Polish the editor — undo/redo, better image handling, smoother UX
-- [ ] Keyboard shortcuts overhaul
-- [ ] Proper error handling and crash reporting
+- Improve feature parity with the desktop app.
+- Explore local options for transferring notes between mobile and desktop.
+- Improve editor history, media handling, and error reporting.
+- Evaluate an iOS build.
 
-## Mid-term (this year, maybe)
+## Longer term
 
-- [ ] Optional cloud sync (end-to-end encrypted, BYO storage or built-in)
-- [ ] Plugin system — let people write small extensions without forking the whole app
-- [ ] Theme store or theme editor
-- [ ] iOS build and release
-- [ ] Mobile push notifications for streak reminders / daily quotes
+- Consider optional, end-to-end encrypted synchronization.
+- Explore mobile notifications and widgets.
+- Evaluate a theme editor and a lightweight extension system.
+- Consider collaboration features and a web version.
 
-## Long-term (who knows)
+## Out of scope
 
-- [ ] Collaborative notes — real-time or async sharing between users
-- [ ] Web version (possibly Lite) for browser access
-- [ ] Public API for third-party integrations
-- [ ] Native mobile notifications and widgets
-- [ ] Translation system / i18n
-
-## Non-goals (for now)
-
-- Replacing Obsidian, Notion, or any other big notes app. Nobaro is a *digital soul*, not a productivity tool.
-- Monetization. No subscriptions. No ads. No AI slop.
+- Replacing general-purpose knowledge-management tools.
+- Advertising, subscriptions, or AI-generated writing features.

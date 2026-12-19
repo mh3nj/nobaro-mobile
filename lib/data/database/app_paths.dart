@@ -1,7 +1,6 @@
 // Plain JSON file storage — no database engine involved. This is the
-// single source of truth for where notes, media, backups, and exports
-// live on disk, all under one Nobaro folder in the app's documents
-// directory, mirroring the desktop app's flat-file layout.
+// single source of truth for where mobile notes, media, backups, and
+// exports live under the app's documents directory.
 import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;

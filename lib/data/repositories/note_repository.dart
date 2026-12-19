@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:path/path.dart' as p;
+import '../../core/constants.dart';
 import '../../core/models/note.dart';
 import '../../core/utils/id_generator.dart';
 import '../../core/utils/date_utils.dart';
@@ -116,7 +117,7 @@ class NoteRepository {
 
     final lines = <String>[];
     lines.add('=' * 64);
-    lines.add('  NOBARO v1 — Your Digital Soul');
+    lines.add('  NOBARO v${AppConstants.appVersion} — Your Digital Soul');
     lines.add('  Exported: $today at $nowTime');
     lines.add('  Total notes: ${normals.length}');
     lines.add('=' * 64);
