@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussions
+    url: https://github.com/mh3nj/nobaro-mobile/discussions
+    about: Questions, ideas and general chat about NOBARO mobile.
+  - name: 🖥️ Desktop companion
+    url: https://github.com/mh3nj/nobaro
+    about: Bugs and feature requests for the Rust/Tauri desktop app belong in nobaro.
+  - name: 🐦 Original LifeNote
+    url: https://github.com/mh3nj/lifenote
+    about: The PureBasic ancestor that inspired NOBARO.
