@@ -1,35 +1,27 @@
-# Security Policy
+# Security policy
 
-This is a small hobby project. I do my best to write secure code, but I can't guarantee prompt fixes.
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Do not report security vulnerabilities in public issues. Use GitHub's private
+vulnerability reporting for this repository or email
+[report@mh3n.com](mailto:report@mh3n.com).
 
-Please **do not open a public issue** for security vulnerabilities.
+Include a description of the issue, its potential impact, and reproduction
+details that do not expose personal information.
 
-Report privately to the repository owner, either through GitHub's private vulnerability
-reporting or by email to **report@mh3n.com**. Include:
+## Data and protection
 
-- A description of the issue
-- Steps to reproduce (if applicable)
-- Potential impact
+NOBARO stores journal data locally as JSON files. The app does not require an
+account or cloud service for core functionality. HotSync packages and exports
+are local files and should be shared only with trusted recipients.
 
-## What to Expect
+The optional app password is a local interface lock. Its password hash does
+not encrypt files stored on the device. The `.lne` export format uses a simple
+XOR cipher and is not strong encryption. Do not rely on either feature as a
+replacement for Android device security or encrypted device storage.
 
-- I'll acknowledge the issue when I see it.
-- Fixes come when they come. This isn't my full-time job, so please be patient.
-- If the issue is serious, I'll do my best to prioritize it.
+## Response
 
-## A note on Nobaro's security model
-
-NOBARO is offline-first: notes are stored as plain JSON on your device and the app
-makes no network requests for your data.
-
-- The optional **App Password** (Settings) is a local UI lock. The password is hashed
-  with djb2 and compared before unlocking the UI; it does **not** encrypt the JSON
-  files at rest.
-- The optional **`.lne` export** uses a simple XOR cipher with a passphrase to keep
-  casual eyes out; it is not military-grade encryption.
-- **HotSync packs** (`.nobaro-pack.json`) are plain local files — share them only
-  with devices you trust.
-
-Thanks for looking out.
+Reports are reviewed as maintainer availability allows. Please avoid public
+disclosure until the issue has been assessed and an appropriate response is
+available.

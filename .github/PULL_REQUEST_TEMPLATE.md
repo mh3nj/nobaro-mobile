@@ -6,12 +6,12 @@ Closes #<!-- issue number -->
 
 ## Type of change
 
-- [ ] 🐛 Bug fix
-- [ ] ✨ New feature
-- [ ] ♻️ Refactor / code cleanup
-- [ ] 📝 Documentation
-- [ ] 🎨 UI / styling
-- [ ] 🔧 Build / packaging
+- [ ] Bug fix
+- [ ] New feature
+- [ ] Refactor or code cleanup
+- [ ] Documentation
+- [ ] UI or styling
+- [ ] Build or packaging
 - [ ] Other (please describe)
 
 ## Checklist
