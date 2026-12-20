@@ -1,4 +1,4 @@
-name: ✨ Feature Request
+name: Feature request
 description: Suggest a new feature or an improvement to an existing one.
 title: "[Feature]: "
 labels: ["enhancement"]
@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for suggesting! 💡 NOBARO is offline, private and simple —
-        the best feature ideas fit that philosophy.
+        Thank you for the suggestion. NOBARO is local-first and private;
+        feature proposals should respect those principles.
 
   - type: checkboxes
     id: checks

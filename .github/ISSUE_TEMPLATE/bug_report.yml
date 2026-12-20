@@ -1,5 +1,5 @@
-name: 🐛 Bug Report
-description: Something isn't working as expected — report it so we can fix it.
+name: Bug report
+description: Report a problem with NOBARO Mobile.
 title: "[Bug]: "
 labels: ["bug", "needs-triage"]
 assignees: []
@@ -7,8 +7,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report! 🙏
-        Please keep it focused — and **never paste personal diary content**.
+        Thank you for reporting this issue.
+        Keep the report focused and do not include personal journal content.
 
   - type: checkboxes
     id: checks
