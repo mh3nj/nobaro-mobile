@@ -84,8 +84,9 @@ Match the existing code. When in doubt, follow these rules:
 
 - **Dart/Flutter**: follow the official Dart style guide; run `dart format`
 - **Naming**: `snake_case` for files, `camelCase` for variables/functions, `PascalCase` for classes
-- **Strings**: all user-visible strings should be centralized where possible
-- **Theme**: never hardcode colors or fonts in a widget — use the theme
+- **Strings / localization**: never hardcode user-visible labels in new screens — add keys to the desktop `assets/lang.ts` source tables, regenerate `lib/core/constants/strings.dart`, and call `Strings.t('key')`. Every key must exist in all 7 languages (en, fa, de, ko, zh, ja, ar)
+- **Theme**: never hardcode colors or fonts in a widget — use `NobaroTheme.of(context)` and `DesktopColors.of(theme.name)`; use the shared `RetroModal` kit from `lib/design/retro_modal.dart`
+- **Responsive**: use `Expanded` / `Flexible` / `Wrap` / scroll views; test narrow phone widths, large text scale, and RTL languages
 - **Keep it simple.** NOBARO's soul is a blue screen and a cursor — not a dependency tree.
 
 ---
@@ -93,13 +94,24 @@ Match the existing code. When in doubt, follow these rules:
 ## Project Structure
 
 ```
-lib/            Dart source code
-android/        Android build config
-assets/         Logo, images, fonts
-pubspec.yaml    Flutter dependencies
+lib/
+  main.dart        Entry point, overlays (password gate, CRT, pet), routes
+  router/          Named route constants
+  core/            Constants, models, localization tables, pure logic & utils
+  data/            SessionState + JSON repositories
+  design/          Themes, RetroModal kit, CRT overlay, pet widgets, paper
+  features/        Self-contained screens (today, editor, settings, about,
+                   history, stats, calendar, letters, export, cassette, focus,
+                   theme_gallery, hotsync, pixel_pet, ...)
+android/           Android build config + launcher icons
+assets/            Logo, fonts
+doc/               Banner, logo exports, screenshots
+pubspec.yaml       Flutter dependencies
 ```
 
-New features should be self-contained: a screen/widget in `lib/features/` plus any needed state.
+New features should be self-contained: a screen/widget in `lib/features/` plus any needed state. Use `SessionState` for persisted data and `Strings.t` for labels.
+
+> Information architecture note: **Settings** lives in `features/settings` (File menu → Settings / F12 Settings), **About** is a standalone window in `features/about` (Help → About), and achievements live in **Stats & Achievements** (`features/stats`). Keep these separate.
 
 ---
 
@@ -150,10 +162,11 @@ Smoke-test the app on a device or emulator and exercise the feature you touched.
 
 Maintainers only:
 
-1. Bump `version` in `pubspec.yaml` and add a `CHANGELOG.md` entry
-2. Build: `flutter build apk --release`
-3. Write a `RELEASE_NOTES.md` for the tag
-4. Upload the APK to GitHub Releases
+1. Bump `version` in `pubspec.yaml` and keep `AppConstants.appVersion` in `lib/core/constants.dart` in sync, then add a `CHANGELOG.md` entry
+2. Run `flutter analyze` and `flutter test`
+3. Build: `flutter build apk --release`
+4. Write a `RELEASE_NOTES.md` for the tag
+5. Upload the APK to GitHub Releases
 
 ---
 

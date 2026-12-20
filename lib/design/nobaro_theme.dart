@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 class NobaroThemeData {
   final String name;
@@ -70,4 +70,18 @@ class NobaroThemeData {
     required this.background,
     required this.onBackground,
   });
+
+  // Desktop ThemeConfig aliases (bg, bg_edit, bg_header, bg_btn, bg_btn_sel,
+  // fg, fg_dim, accent, border, select_bg, select_fg).
+  Color get bg => background;
+  Color get bgEdit => surfaceContainer;
+  Color get bgHeader => surfaceContainerHighest;
+  Color get bgBtn => surfaceContainerLow;
+  Color get bgBtnSel => primaryContainer;
+  Color get fg => onSurface;
+  Color get fgDim => onSurfaceVariant;
+  Color get accent => primary;
+  Color get border => outline;
+  Color get selectBg => secondary;
+  Color get selectFg => onSecondary;
 }

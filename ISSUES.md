@@ -17,8 +17,8 @@ include:
 
 - **Device and OS version.** Manufacturer, model, and Android version (find it
   in Settings > About phone).
-- **App version.** The version shown in the app's System Settings screen, or
-  the APK filename you installed.
+- **App version.** The version shown in the About window (Help → About) or
+  the Today header, or the APK filename you installed.
 - **Steps to reproduce.** Numbered steps, starting from a fresh app launch.
   Be specific: which screen, which button, what you typed.
 - **Expected behavior.** What you expected to happen.

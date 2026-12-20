@@ -63,6 +63,20 @@ android/app/upload-keystore.jks
 
 # Local tooling / agent scratch space
 .freebuff/
+.opencode/
 
-# Release bundles (built locally, uploaded to GitHub Releases separately)
+# Release bundles & installable packages (built locally, uploaded to GitHub Releases separately)
 /release/
+*.apk
+*.aab
+*.ipa
+
+# Editor / patch noise
+*.bak
+*.orig
+*.rej
+*~
+
+# Flutter version managers (per-machine)
+.fvm/
+.fvmrc

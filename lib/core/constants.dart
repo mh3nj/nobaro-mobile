@@ -1,6 +1,6 @@
 class AppConstants {
-  static const String appName = 'Nobaro';
-  static const String appVersion = '1';
+  static const String appName = 'NOBARO';
+  static const String appVersion = '2.0.0';
   static const String appTagline = 'Your Digital Soul';
 
   static const String dataDir = 'Nobaro';
@@ -14,20 +14,66 @@ class AppConstants {
   static const int maxTagsLength = 500;
 
   static const List<String> themeNames = [
-    'Warm Paper',
-    'Midnight Ink',
-    'Sakura Morning',
-    'Coffee Notebook',
-    'Winter Ink',
-    'Ocean Terminal',
-    'Library',
-    'Classic DOS',
+    'QBasic Classic',
+    'Green Phosphor',
+    'Amber Phosphor',
+    'Midnight',
+    'Paper',
+    'Anar Dark',
+    'Anar Light',
+    'Baran Dark',
+    'Baran Light',
+    'Ember Dark',
+    'Ember Light',
+    'Firouzeh Dark',
+    'Firouzeh Light',
+    'Harbor Dark',
+    'Harbor Light',
+    'Heather Dark',
+    'Heather Light',
+    'Kahroba Dark',
+    'Kahroba Light',
+    'Linen Dark',
+    'Linen Light',
+    'Moss Dark',
+    'Moss Light',
+    'Nilofar Dark',
+    'Nilofar Light',
+    'Quartz Dark',
+    'Quartz Light',
+    'Sepehr Dark',
+    'Sepehr Light',
+    'Setareh Dark',
+    'Setareh Light',
+    'Simorgh Dark',
+    'Simorgh Light',
+    'Yasi Dark',
+    'Yasi Light',
+    'Zafaran Dark',
+    'Zafaran Light',
+    'Zeytoon Dark',
+    'Zeytoon Light',
+  ];
+
+  static const List<String> retroThemeNames = [
+    'QBasic Classic',
+    'Green Phosphor',
+    'Amber Phosphor',
+    'Midnight',
+    'Paper',
   ];
 
   static const List<String> moodSymbols = [':)', ':D', ':|', ':(', ';('];
   static const List<String> moodNames = [
     'Happy', 'Laughing', 'Neutral', 'Sad', 'Crying',
   ];
+  static const Map<String, String> moodNameKeys = {
+    ':)': 'mood_happy',
+    ':D': 'mood_laugh',
+    ':|': 'mood_neutral',
+    ':(': 'mood_sad',
+    ';(': 'mood_crying',
+  };
   static const Map<String, int> moodColors = {
     ':)': 0xFF55FF55,
     ':D': 0xFFFFFF55,
@@ -44,23 +90,23 @@ class AppConstants {
   ];
 
   static const Map<String, String> achievementNames = {
-    'FIRST_NOTE': '[*] First Note',
-    'STREAK_7': '[FIRE] 7-Day Streak',
-    'STREAK_30': '[FLAME] 30-Day Streak',
-    'NOTES_10': '[10] Ten Notes',
-    'NOTES_100': '[100] One Hundred Notes',
-    'CRYING_WEEK': '[RAIN] Crying Week',
-    'HAPPY_WEEK': '[SUN] Happy Week',
-    'ALL_MOODS': '[RAINBOW] All Moods',
-    'BURNED_NOTE': '[ASH] Burned Note',
-    'FUTURE_LETTER': '[CLOCK] Future Letter',
-    'WROTE_LONG': '[SCROLL] Long Note',
-    'GREP_USED': '[LENS] Grep Master',
-    'NIGHT_OWL': '[OWL] Night Owl',
-    'RICH_TEXT': '[PEN] Rich Text Master',
-    'MEDIA_STAR': '[STAR] Media Star',
-    'ASCII_ARTIST': '[ART] ASCII Artist',
-    'TEMPLATE_USER': '[TMPL] Template User',
+    'FIRST_NOTE': '[*] First Note — you wrote your first entry!',
+    'STREAK_7': '[FIRE] 7-Day Streak — a whole week of memories!',
+    'STREAK_30': '[FLAME] 30-Day Streak — a month of dedication!',
+    'NOTES_10': '[10] Ten Notes — getting into the habit!',
+    'NOTES_100': '[100] One Hundred Notes — true chronicler!',
+    'CRYING_WEEK': '[RAIN] Crying Week — seven sad days. You survived.',
+    'HAPPY_WEEK': '[SUN] Happy Week — seven days of smiling!',
+    'ALL_MOODS': '[RAINBOW] All Moods — you felt everything.',
+    'BURNED_NOTE': '[ASH] Burned Note — some memories are ash.',
+    'FUTURE_LETTER': '[CLOCK] Future Letter — wrote to future-you!',
+    'WROTE_LONG': '[SCROLL] Long Note — 500+ chars in one entry!',
+    'GREP_USED': '[LENS] Grep Master — searched your memories.',
+    'NIGHT_OWL': '[OWL] Night Owl — writing after midnight!',
+    'RICH_TEXT': '[PEN] Rich Text Master — used formatting!',
+    'MEDIA_STAR': '[STAR] Media Star — attached a file to a note!',
+    'ASCII_ARTIST': '[ART] ASCII Artist — created ASCII art!',
+    'TEMPLATE_USER': '[TMPL] Template User — applied a template!',
   };
 
   static const Map<String, String> achievementDescriptions = {
@@ -84,8 +130,10 @@ class AppConstants {
   };
 
   static const List<String> dailyQuotes = [
+    'Code is poetry that runs.',
     'One note = one memory saved.',
     'Future you will thank present you for this line.',
+    'Blue screen = safe place.',
     "Beep beep! You're doing great.",
     "PRINT 'Hello World' to yourself today.",
     'Every day deserves a line of text.',

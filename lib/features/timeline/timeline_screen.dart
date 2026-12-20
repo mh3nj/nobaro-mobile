@@ -1,13 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../design/theme_provider.dart';
 import '../../design/nobaro_theme.dart';
-import '../../design/paper.dart';
 import '../../core/models/note.dart';
-import '../../core/utils/date_utils.dart';
 import '../../data/session_state.dart';
 import '../../router/app_router.dart';
-
-import '../../core/utils/sound_manager.dart';
 
 class TimelineScreen extends StatefulWidget {
   const TimelineScreen({super.key});

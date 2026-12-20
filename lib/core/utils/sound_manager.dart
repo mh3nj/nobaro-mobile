@@ -20,6 +20,10 @@ class SoundManager {
   static const int _sampleRate = 22050;
   static const double _amplitude = 0.42;
 
+  /// Mirrors desktop `setSoundEnabled()`: when off, every play call is a
+  /// no-op (the whole retro beep layer goes quiet, exactly like the app).
+  static bool enabled = true;
+
   /// Mirrors the Python `_note()` helper: each (freq, ms) pair gets a
   /// short 15ms rest after it by default.
   static List<_Tone> _seq(List<List<int>> notes, {int gap = 15}) {
@@ -255,6 +259,39 @@ class SoundManager {
     ]);
   }
 
+  static List<_Tone> _petChirp(String petType) {
+    switch (petType) {
+      case 'cat':
+        return _seq([
+          [784, 55],
+          [988, 95],
+        ], gap: 10);
+      case 'dog':
+        return _seq([
+          [392, 55],
+          [523, 75],
+        ], gap: 25);
+      case 'simorgh':
+        return _seq([
+          [659, 45],
+          [880, 55],
+          [1175, 90],
+        ], gap: 10);
+      case 'bot':
+        return _seq([
+          [880, 35],
+          [440, 35],
+          [1047, 70],
+        ], gap: 15);
+      default:
+        return _seq([
+          [523, 45],
+          [659, 45],
+          [784, 70],
+        ], gap: 15);
+    }
+  }
+
   static List<_Tone> _passwordOk() => _seq([
         [440, 60],
         [660, 60],
@@ -271,7 +308,7 @@ class SoundManager {
   //  Synthesis — pure-square PC-speaker-style tone, no assets needed
   // ---------------------------------------------------------------
 
-  static Uint8List _synthesize(List<_Tone> tones) {
+  static Uint8List _synthesize(List<_Tone> tones, {double amplitude = _amplitude}) {
     int total = 0;
     final counts = <int>[];
     for (final t in tones) {
@@ -289,7 +326,7 @@ class SoundManager {
         final fade = math.min(n ~/ 6, (_sampleRate * 0.003).round()).clamp(1, n);
         for (int i = 0; i < n; i++) {
           final phase = (i % period) / period;
-          double v = phase < 0.5 ? _amplitude : -_amplitude;
+          double v = phase < 0.5 ? amplitude : -amplitude;
           if (i < fade) {
             v *= i / fade;
           } else if (i > n - fade) {
@@ -331,13 +368,14 @@ class SoundManager {
     return b.buffer.asUint8List();
   }
 
-  static void _play(List<_Tone> tones) {
-    unawaited(_playAsync(tones));
+  static void _play(List<_Tone> tones, {double amplitude = _amplitude}) {
+    if (!enabled) return;
+    unawaited(_playAsync(tones, amplitude: amplitude));
   }
 
-  static Future<void> _playAsync(List<_Tone> tones) async {
+  static Future<void> _playAsync(List<_Tone> tones, {double amplitude = _amplitude}) async {
     try {
-      final wav = _synthesize(tones);
+      final wav = _synthesize(tones, amplitude: amplitude);
       final player = AudioPlayer();
       await player.setReleaseMode(ReleaseMode.release);
       await player.play(BytesSource(wav, mimeType: 'audio/wav'));
@@ -367,4 +405,12 @@ class SoundManager {
   static void playStreak(int days) => _play(_streak(days));
   static void playPasswordOk() => _play(_passwordOk());
   static void playPasswordFail() => _play(_passwordFail());
+  static void playPetChirp(String petType) => _play(_petChirp(petType));
+
+  /// Mirrors desktop `playKeyClick()`: a barely-there triangle blip at
+  /// 1150–1330 Hz, 18ms, gain 0.015 — the mechanical-keyboard tick.
+  static void playKeyClick() {
+    final freq = 1150 + math.Random().nextInt(180);
+    _play([_Tone(freq, 18)], amplitude: 0.015);
+  }
 }

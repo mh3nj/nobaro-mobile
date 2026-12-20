@@ -10,6 +10,20 @@ class AppRouter {
   static const String screensaver = '/screensaver';
   static const String help = '/help';
   static const String advancedSearch = '/advanced_search';
+  static const String history = '/history';
+  static const String stats = '/stats';
+  static const String calendar = '/calendar';
+  static const String wordFreq = '/word_freq';
+  static const String monthView = '/month_view';
+  static const String yearPixels = '/year_pixels';
+  static const String dueLetters = '/due_letters';
+  static const String exportAll = '/export_all';
+  static const String cassette = '/cassette';
+  static const String focusTimer = '/focus_timer';
+  static const String linkThread = '/link_thread';
+  static const String themeGallery = '/theme_gallery';
+  static const String hotsync = '/hotsync';
+  static const String pixelPet = '/pixel_pet';
 
   static bool onboardingComplete = false;
 }

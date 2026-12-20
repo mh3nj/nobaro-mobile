@@ -20,7 +20,12 @@ class PlayerLogic {
 
   static const int xpNormalNote = 25;
   static const int xpLongNote = 50;
+  static const int xpFutureLetter = 50;
   static const int xpStreakBonus = 10;
+  static const int xpTemplateUse = 5;
+  static const int xpMediaAttach = 10;
+  static const int xpAsciiCreate = 15;
+  static const int xpFocusSession = 15;
 
   static String getLevelName(int xp) {
     String name = levels.first.$2;
@@ -48,7 +53,7 @@ class PlayerLogic {
   static int calcNoteXp(String content, {bool hasMedia = false, bool usedFormatting = false}) {
     int xp = xpNormalNote;
     if (content.length >= 500) xp += xpLongNote;
-    if (hasMedia) xp += 10;
+    if (hasMedia) xp += xpMediaAttach;
     if (usedFormatting) xp += 5;
     return xp;
   }
@@ -87,31 +92,37 @@ class PlayerLogic {
       unlock('ALL_MOODS');
     }
 
-    final noteDicts = normalNotes.map((n) => n.date).toList();
-    final streak = DateHelper.calculateStreak(noteDicts);
+    final noteDates = normalNotes.map((n) => n.date).toList();
+    final streak = DateHelper.calculateStreak(noteDates);
     player.currentStreak = streak;
     if (streak > player.longestStreak) player.longestStreak = streak;
+    player.totalWords = normalNotes.fold<int>(0, (sum, n) => sum + (n.wordCount));
+    player.level = getLevelIndex(player.xp);
     if (streak >= 7) unlock('STREAK_7');
     if (streak >= 30) unlock('STREAK_30');
 
     final hour = DateTime.now().hour;
     if (hour >= 23 || hour < 5) unlock('NIGHT_OWL');
 
-    final last7 = normalNotes.length >= 7 ? normalNotes.sublist(normalNotes.length - 7) : normalNotes;
+    final last7 = normalNotes.length >= 7
+        ? normalNotes.sublist(normalNotes.length - 7)
+        : normalNotes;
     if (last7.length == 7) {
       if (last7.every((n) => n.mood == ':)' || n.mood == ':D')) unlock('HAPPY_WEEK');
       if (last7.every((n) => n.mood == ':(' || n.mood == ';(')) unlock('CRYING_WEEK');
     }
 
-    if (normalNotes.any((note) => note.xpEarned > 0)) unlock('RICH_TEXT');
-
     return newly;
   }
 
-  static int applyStreakBonus(Player player) {
-    final streak = player.currentStreak;
+  static int calcStreakBonus(int streak) {
     if (streak < 3) return 0;
-    final bonus = xpStreakBonus * (streak ~/ 7 + 1);
+    return xpStreakBonus * (streak ~/ 7 + 1);
+  }
+
+  static int applyStreakBonus(Player player) {
+    final bonus = calcStreakBonus(player.currentStreak);
+    if (bonus <= 0) return 0;
     player.xp += bonus;
     return bonus;
   }

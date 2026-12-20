@@ -1,98 +1,83 @@
-import 'dart:convert';
 import 'dart:io';
+import 'dart:convert';
 import 'package:path/path.dart' as p;
+import '../../core/constants.dart';
 import '../../core/models/note.dart';
-import '../../core/utils/id_generator.dart';
+import '../../core/utils/crypto_utils.dart';
 import '../../core/utils/date_utils.dart';
-import '../../core/utils/word_counter.dart';
 import '../database/app_paths.dart';
 
 class NoteRepository {
   final AppPaths _paths = AppPaths();
 
   Future<List<Note>> loadAll() async {
-    final notesDir = await _paths.notesPath();
-    final dir = Directory(notesDir);
+    final dir = Directory(await _paths.notesPath());
     if (!await dir.exists()) return [];
-
     final notes = <Note>[];
-    await for (final entity in dir.list()) {
-      if (entity is File && entity.path.endsWith('.json')) {
+    await for (final f in dir.list()) {
+      if (f is File && f.path.endsWith('.json')) {
         try {
-          final content = await entity.readAsString();
-          final json = jsonDecode(content) as Map<String, dynamic>;
-          notes.add(Note.fromJson(json));
+          final content = await f.readAsString();
+          notes.add(Note.fromJson(Map<String, dynamic>.from(
+              (content.isEmpty ? {} : jsonDecode(content)) as Map)));
         } catch (_) {}
       }
     }
-    notes.sort((a, b) => a.date.compareTo(b.date));
+    notes.sort((a, b) {
+      final c = a.date.compareTo(b.date);
+      if (c != 0) return c;
+      return a.timeWritten.compareTo(b.timeWritten);
+    });
     return notes;
   }
 
   Future<void> saveNote(Note note) async {
-    final notesDir = await _paths.notesPath();
-    if (note.id.isEmpty) {
-      note.id = IdGenerator.generateNoteId();
-    }
-    if (note.date.isEmpty) {
-      note.date = DateHelper.today();
-    }
-    note.wordCount = WordCounter.countWords(note.content);
-    note.timeWritten = DateHelper.nowTime();
-    final file = File(p.join(notesDir, '${note.id}.json'));
+    final dir = Directory(await _paths.notesPath());
+    if (!await dir.exists()) await dir.create(recursive: true);
+    final file = File(p.join(dir.path, '${note.id}.json'));
     await file.writeAsString(jsonEncode(note.toJson()));
   }
 
   Future<void> deleteNote(Note note) async {
-    final notesDir = await _paths.notesPath();
-    final file = File(p.join(notesDir, '${note.id}.json'));
+    final file = File(p.join(await _paths.notesPath(), '${note.id}.json'));
     if (await file.exists()) await file.delete();
   }
 
   Future<List<Note>> findTodayNotes() async {
-    final notes = await loadAll();
     final today = DateHelper.today();
-    return notes.where((n) => n.date == today && n.noteType == 'normal').toList();
+    return (await normalNotes()).where((n) => n.date == today).toList();
   }
 
   Future<Note?> findToday() async {
-    final todayNotes = await findTodayNotes();
-    return todayNotes.isNotEmpty ? todayNotes.first : null;
+    final list = await findTodayNotes();
+    return list.isNotEmpty ? list.first : null;
   }
 
-  /// Looks up a note by id directly on disk. Used by the editor to tell
-  /// whether a note it was handed (e.g. from the sidebar, or a gap-fill
-  /// prompt) has actually been saved before, versus one that only exists
-  /// in memory so far — that distinction is what gates one-time XP.
   Future<Note?> findById(String id) async {
-    final notesDir = await _paths.notesPath();
-    final file = File(p.join(notesDir, '$id.json'));
-    if (!await file.exists()) return null;
-    try {
-      final content = await file.readAsString();
-      return Note.fromJson(jsonDecode(content) as Map<String, dynamic>);
-    } catch (_) {
-      return null;
+    for (final n in await loadAll()) {
+      if (n.id == id) return n;
     }
+    return null;
   }
 
   Future<Note?> findByDate(String date) async {
-    final notes = await loadAll();
-    for (final n in notes) {
-      if (n.date == date) return n;
+    for (final n in await loadAll()) {
+      if (n.noteType == 'normal' && n.date == date) return n;
     }
     return null;
   }
 
   Future<List<Note>> normalNotes() async {
-    final notes = await loadAll();
-    return notes.where((n) => n.noteType == 'normal').toList();
+    return (await loadAll()).where((n) => n.noteType == 'normal').toList();
   }
 
   Future<List<Note>> findSealedReady() async {
-    final notes = await loadAll();
-    final today = DateHelper.today();
-    return notes.where((n) => n.noteType == 'future' && n.sealedUntil.compareTo(today) <= 0).toList();
+    final now = DateTime.now();
+    return (await loadAll()).where((n) {
+      if (n.noteType != 'sealed' && n.noteType != 'future') return false;
+      if (n.sealedUntil.isEmpty) return false;
+      return n.sealedUntil.compareTo(DateHelper.formatDateISO(now)) <= 0;
+    }).toList();
   }
 
   Future<List<Note>> search(String term) async {
@@ -100,48 +85,194 @@ class NoteRepository {
     final t = term.toLowerCase();
     return notes.where((n) =>
       n.content.toLowerCase().contains(t) ||
-      n.tags.toLowerCase().contains(t)
-    ).toList();
+      n.tags.toLowerCase().contains(t)).toList();
   }
 
-  /// Writes every normal note, oldest first, into a single plain-text
-  /// file under the Exports folder — mirrors the desktop app's plain
-  /// text export. Returns the path written to.
-  Future<String> exportPlainText() async {
-    final normals = await normalNotes();
-    normals.sort((a, b) => a.date.compareTo(b.date));
-    final now = DateTime.now();
-    final today = DateHelper.today();
+  Future<String> writeExportFile(String filename, String content) async {
+    final exportsDir = await _paths.exportsPath();
+    final file = File(p.join(exportsDir, filename));
+    await file.writeAsString(content);
+    return file.path;
+  }
+
+  String _plainText(List<Note> normals) {
     final nowTime = DateHelper.nowTime();
-
-    final lines = <String>[];
-    lines.add('=' * 64);
-    lines.add('  NOBARO v1 — Your Digital Soul');
-    lines.add('  Exported: $today at $nowTime');
-    lines.add('  Total notes: ${normals.length}');
-    lines.add('=' * 64);
-    lines.add('');
-
-    for (final note in normals) {
-      lines.add('---[ ${note.date} | ${note.mood} ]---');
-      if (note.tags.isNotEmpty) lines.add('Tags: ${note.tags}');
+    final today = DateHelper.today();
+    final lines = <String>[
+      '=' * 64,
+      '  ${AppConstants.appName} v${AppConstants.appVersion} — ${AppConstants.appTagline}',
+      '  Exported: $today at $nowTime',
+      '  Total notes: ${normals.length}',
+      '=' * 64,
+      '',
+    ];
+    for (final n in normals) {
+      lines.add('---[ ${n.date} | ${n.mood} ]---');
+      if (n.tags.isNotEmpty) lines.add('Tags: ${n.tags}');
       lines.add('');
-      lines.add(note.content);
+      lines.add(n.content);
       lines.add('');
       lines.add('-' * 60);
       lines.add('');
     }
     lines.add('[ END — ${normals.length} notes exported ]');
-
-    final exportsDir = await _paths.exportsPath();
-    final ts = '${now.year}${_pad(now.month)}${_pad(now.day)}-${_pad(now.hour)}${_pad(now.minute)}${_pad(now.second)}';
-    final filePath = p.join(exportsDir, 'nobaro_export_$ts.txt');
-    final file = File(filePath);
-    await file.writeAsString(lines.join('\n'));
-    return filePath;
+    return lines.join('\n');
   }
 
-  static String _pad(int n) => n.toString().padLeft(2, '0');
+  String buildPlainText(List<Note> notes) {
+    final normals = notes.where((n) => n.noteType == 'normal').toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    return _plainText(normals);
+  }
+
+  Future<String> exportPlainText() async {
+    final normals = await normalNotes();
+    normals.sort((a, b) => a.date.compareTo(b.date));
+    final filename = 'nobaro_notes_${DateHelper.today()}.txt';
+    return writeExportFile(filename, _plainText(normals));
+  }
+
+  String buildMarkdown(List<Note> notes) {
+    final normals = notes.where((n) => n.noteType == 'normal').toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    final lines = <String>[
+      '# ${AppConstants.appName} — ${AppConstants.appTagline}',
+      '',
+      '> Exported ${DateHelper.today()} at ${DateHelper.nowTime()} · ${normals.length} notes',
+      '',
+    ];
+    for (final n in normals) {
+      lines.add('## ${n.date} ${n.timeWritten.isNotEmpty ? '(${n.timeWritten})' : ''} — `${n.mood}`');
+      lines.add('');
+      if (n.tags.isNotEmpty) {
+        lines.add('**Tags:** ${n.tags}');
+        lines.add('');
+      }
+      lines.add(n.content);
+      lines.add('');
+      lines.add('---');
+      lines.add('');
+    }
+    return lines.join('\n');
+  }
+
+  Future<String> exportMarkdown() async {
+    final notes = await normalNotes();
+    final filename = 'nobaro_notes_${DateHelper.today()}.md';
+    return writeExportFile(filename, buildMarkdown(notes));
+  }
+
+  String buildAnnual(String year, List<Note> notes) {
+    final normals = notes.where((n) => n.noteType == 'normal').toList();
+    final yearNotes = normals.where((n) => n.date.startsWith(year)).toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    if (yearNotes.isEmpty) {
+      throw StateError('No notes found for $year.');
+    }
+    final wordCount = yearNotes.fold<int>(0, (s, n) => s + n.wordCount);
+    final avgWords = wordCount ~/ yearNotes.length;
+    final moodCounts = <String, int>{};
+    for (final m in AppConstants.moodSymbols) {
+      moodCounts[m] = 0;
+    }
+    final monthly = <int, int>{};
+    for (final n in yearNotes) {
+      if (moodCounts.containsKey(n.mood)) moodCounts[n.mood] = moodCounts[n.mood]! + 1;
+      final m = int.tryParse(n.date.length >= 7 ? n.date.substring(5, 7) : '') ?? 0;
+      monthly[m] = (monthly[m] ?? 0) + 1;
+    }
+    var longest = yearNotes.first;
+    for (final n in yearNotes) {
+      if (n.wordCount > longest.wordCount) longest = n;
+    }
+    String thousands(int n) {
+      final s = n.toString();
+      final buf = StringBuffer();
+      for (int i = 0; i < s.length; i++) {
+        if (i > 0 && (s.length - i) % 3 == 0) buf.write(',');
+        buf.write(s[i]);
+      }
+      return buf.toString();
+    }
+
+    final lines = <String>[
+      '=' * 64,
+      '  NOBARO — Annual Review for $year',
+      '=' * 64,
+      '',
+      'STATS',
+      '-' * 30,
+      'Total notes:     ${yearNotes.length}',
+      'Total words:     ${thousands(wordCount)}',
+      'Avg words/note:  $avgWords',
+      '',
+      'MOOD BREAKDOWN',
+      '-' * 30,
+    ];
+    for (int i = 0; i < AppConstants.moodSymbols.length; i++) {
+      final symbol = AppConstants.moodSymbols[i];
+      final name = AppConstants.moodNames[i];
+      final cnt = moodCounts[symbol] ?? 0;
+      final pct = (cnt * 100) ~/ yearNotes.length;
+      lines.add('${name.padRight(12)} $symbol: ${cnt.toString().padLeft(3)} (${pct.toString().padLeft(2)}%)  ${'*' * (cnt > 30 ? 30 : cnt)}');
+    }
+    lines.addAll(['', 'ENTRIES BY MONTH', '-' * 30]);
+    for (int m = 1; m <= 12; m++) {
+      final cnt = monthly[m] ?? 0;
+      lines.add('${DateHelper.monthName(m).padRight(12)} ${cnt.toString().padLeft(3)}  ${'*' * (cnt > 40 ? 40 : cnt)}');
+    }
+    lines.addAll([
+      '',
+      'RECORDS',
+      '-' * 30,
+      'Longest note: ${longest.wordCount} words on ${DateHelper.friendlyDate(longest.date)}',
+      '',
+      '=' * 64,
+      'FULL ENTRIES',
+      '=' * 64,
+      '',
+    ]);
+    for (final n in yearNotes) {
+      lines.add('[ ${n.date} | ${n.mood} ]');
+      if (n.tags.isNotEmpty) lines.add('  ${n.tags}');
+      lines.add(n.content);
+      lines.add('-' * 40);
+      lines.add('');
+    }
+    return lines.join('\n');
+  }
+
+  Future<String> exportAnnual(String year) async {
+    final yr = year.trim();
+    final notes = await normalNotes();
+    final content = buildAnnual(yr, notes);
+    return writeExportFile('nobaro_review_$yr.txt', content);
+  }
+
+  String buildEncrypted(String password, List<Note> notes) {
+    final normals = notes.where((n) => n.noteType == 'normal').toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
+    final lines = <String>['NOBARO_EXPORT_V1|${DateHelper.today()}'];
+    for (final n in normals) {
+      lines.addAll([
+        '---NOTE---',
+        n.date,
+        n.mood,
+        n.content.replaceAll('\n', '\\n'),
+        n.tags,
+        '---END---',
+      ]);
+    }
+    final pwHash = CryptoUtils.hashPassword(password);
+    final ciphered = CryptoUtils.xorCipher(lines.join('\n'), password);
+    return 'NOBARO_ENCRYPTED_V1\n$pwHash\n$ciphered';
+  }
+
+  Future<String> exportEncrypted(String password) async {
+    final notes = await normalNotes();
+    final filename = 'nobaro_backup_${DateHelper.today()}.lne';
+    return writeExportFile(filename, buildEncrypted(password, notes));
+  }
 
   Future<void> createBackup() async {
     final backupDir = await _paths.backupsPath();

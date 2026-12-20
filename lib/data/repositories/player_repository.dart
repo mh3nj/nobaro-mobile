@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:path/path.dart' as p;
 import '../../core/models/player.dart';
+import '../../design/theme_definitions.dart';
 import '../database/app_paths.dart';
 
 class PlayerRepository {
@@ -13,7 +14,12 @@ class PlayerRepository {
     if (!await file.exists()) return Player();
     try {
       final content = await file.readAsString();
-      return Player.fromJson(jsonDecode(content) as Map<String, dynamic>);
+      final player = Player.fromJson(jsonDecode(content) as Map<String, dynamic>);
+      player.theme = ThemeDefinitions.normalizeThemeName(player.theme);
+      if (!ThemeDefinitions.all.containsKey(player.theme)) {
+        player.theme = 'QBasic Classic';
+      }
+      return player;
     } catch (_) {
       return Player();
     }

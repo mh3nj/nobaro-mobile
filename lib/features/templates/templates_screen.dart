@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../design/theme_provider.dart';
-import '../../design/nobaro_theme.dart';
-import '../../design/paper.dart';
-import '../../core/models/template.dart';
 import '../../data/session_state.dart';
 
 class TemplatesScreen extends StatefulWidget {

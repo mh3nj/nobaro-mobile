@@ -53,7 +53,7 @@ body:
     id: version
     attributes:
       label: NOBARO version
-      description: Shown in the About dialog (e.g. v2.1.0) — or the release tag
+      description: Shown in Help → About (e.g. v2.0.0) — or the release tag
     validations:
       required: true
 
@@ -74,8 +74,8 @@ body:
       description: Exact steps to trigger the bug, in order.
       placeholder: |
         1. Open NOBARO
-        2. Open Settings
-        3. Tap About
+        2. Open File → Settings (or F12 Settings)
+        3. Change the theme
         4. See the error...
     validations:
       required: true
